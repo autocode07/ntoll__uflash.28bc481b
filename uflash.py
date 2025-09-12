@@ -36,7 +36,7 @@ def get_version():
     """
     Returns a string representation of the version information of this project.
     """
-    return '.'.join([str(i) for i in _VERSION])
+    return "1.0.0"
 
 
 def hexlify(script):

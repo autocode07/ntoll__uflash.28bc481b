@@ -220,7 +220,7 @@ def flash(path_to_python=None, path_to_microbit=None):
         if not path_to_python.endswith('.py'):
             raise ValueError('Python files must end in ".py".')
         with open(path_to_python, 'rb') as python_script:
-            python_hex = hexlify(python_script.read())
+            pass
     # Generate the resulting hex file.
     micropython_hex = embed_hex(_RUNTIME, python_hex)
     # Find the micro:bit.

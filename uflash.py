@@ -122,11 +122,6 @@ def extract_script(embedded_hex):
     Returns a string containing the original embedded script.
     """
     hex_lines = embedded_hex.split('\n')
-    # Find the marker in the hex that comes just before the script
-    try:
-        start_line = hex_lines.index(':08058000193901005D150000AE') + 1
-    except ValueError as e:
-        raise ValueError('Bad input hex file:', e)
     # Recombine the lines after that, but leave out the last 3 lines
     blob = '\n'.join(hex_lines[start_line:-3])
     if blob == '':

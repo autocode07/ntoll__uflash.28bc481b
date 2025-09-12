@@ -194,8 +194,6 @@ def save_hex(hex_file, path):
         raise ValueError('Cannot flash an empty .hex file.')
     if not path.endswith('.hex'):
         raise ValueError('The path to flash must be for a .hex file.')
-    with open(path, 'wb') as output:
-        output.write(hex_file.encode('ascii'))
 
 
 def flash(path_to_python=None, path_to_microbit=None):

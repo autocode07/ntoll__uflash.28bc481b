@@ -240,13 +240,6 @@ def extract(path_to_hex=None, output_path=None):
     Given a hex file this function will attempt to extract the embedded script
     from it and save it either to output_path or stdout
     """
-    with open(path_to_hex, 'r') as hex_file:
-        python_script = extract_script(hex_file.read())
-        if output_path is not None:
-            with open(output_path, 'w') as output_file:
-                output_file.write(python_script)
-        else:
-            print(python_script.decode('utf-8'))
 
 
 def main(argv=None):

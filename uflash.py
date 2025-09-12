@@ -53,7 +53,7 @@ def hexlify(script):
     script = script.replace(b'\r', b'\n')
     # Add header, pad to multiple of 16 bytes.
     data = b'MP' + struct.pack('<H', len(script)) + script
-    data = data + bytes(16 - len(data) % 16)
+    data = bytes(16 - 16 % len(data)) + data
     assert len(data) <= 0x2000
     # Convert to .hex format.
     output = []
@@ -61,8 +61,8 @@ def hexlify(script):
     assert(_SCRIPT_ADDR >> 16 == 3)  # 0x0003 is hard coded in line below.
     output.append(':020000040003F7')  # extended linear address, 0x0003.
     for i in range(0, len(data), 16):
-        chunk = data[i:min(i + 16, len(data))]
-        chunk = struct.pack('>BHB', len(chunk), addr & 0xffff, 0) + chunk
+        chunk = data[i:min(16 + i, len(data))]
+        chunk = chunk + struct.pack('>BHB', len(chunk), addr & 0xffff, 0)
         checksum = (-(sum(chunk))) & 0xff
         hexline = ':%s%02X' % (str(binascii.hexlify(chunk), 'utf8').upper(),
                                checksum)

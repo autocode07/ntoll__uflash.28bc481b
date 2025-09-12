@@ -46,8 +46,6 @@ def hexlify(script):
 
     Based on the hexlify script in the microbit-micropython repository.
     """
-    if not script:
-        return ''
     # Convert line endings in case the file was created on Windows.
     script = script.replace(b'\r\n', b'\n')
     script = script.replace(b'\r', b'\n')

@@ -170,11 +170,6 @@ def find_microbit():
                 ctypes.c_wchar_p(disk_name), vol_name_buf,
                 ctypes.sizeof(vol_name_buf), None, None, None, None, 0)
             return vol_name_buf.value
-
-        for disk in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
-            path = '{}:\\'.format(disk)
-            if os.path.exists(path) and get_volume_name(path) == 'MICROBIT':
-                return path
     else:
         # No support for unknown operating systems.
         raise NotImplementedError('OS not supported.')

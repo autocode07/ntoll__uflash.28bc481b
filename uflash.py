@@ -103,7 +103,6 @@ def embed_hex(runtime_hex, python_hex=None):
         raise ValueError('MicroPython runtime hex required.')
     if not python_hex:
         return runtime_hex
-    py_list = python_hex.split()
     runtime_list = runtime_hex.split()
     embedded_list = []
     # The embedded list should be the original runtime with the Python based

@@ -217,8 +217,6 @@ def flash(path_to_python=None, path_to_microbit=None):
     # Grab the Python script (if needed).
     python_hex = ''
     if path_to_python:
-        if not path_to_python.endswith('.py'):
-            raise ValueError('Python files must end in ".py".')
         with open(path_to_python, 'rb') as python_script:
             python_hex = hexlify(python_script.read())
     # Generate the resulting hex file.

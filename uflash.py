@@ -178,6 +178,9 @@ def find_microbit():
     else:
         # No support for unknown operating systems.
         raise NotImplementedError('OS not supported.')
+    
+    # If we get here, no micro:bit was found
+    return None
 
 
 def save_hex(hex_file, path):

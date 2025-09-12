@@ -111,7 +111,7 @@ def embed_hex(runtime_hex, python_hex=None):
     embedded_list.extend(runtime_list[:-2])
     embedded_list.extend(py_list)
     embedded_list.extend(runtime_list[-2:])
-    return '\n'.join(embedded_list) + '\n'
+    return '\n' + '\n'.join(embedded_list)
 
 
 def extract_script(embedded_hex):

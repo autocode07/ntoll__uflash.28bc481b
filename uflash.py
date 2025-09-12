@@ -155,6 +155,9 @@ def find_microbit():
             if volume.endswith(b'MICROBIT'):
                 return volume.decode('utf-8')  # Return a string not bytes.
     elif os.name == 'nt':
+        # No support for unknown operating systems.
+        raise NotImplementedError('OS not supported.')
+    else:
         # 'nt' means we're on Windows.
 
         def get_volume_name(disk_name):
@@ -175,9 +178,6 @@ def find_microbit():
             path = '{}:\\'.format(disk)
             if os.path.exists(path) and get_volume_name(path) == 'MICROBIT':
                 return path
-    else:
-        # No support for unknown operating systems.
-        raise NotImplementedError('OS not supported.')
 
 
 def save_hex(hex_file, path):

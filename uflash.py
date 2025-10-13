@@ -228,11 +228,11 @@ def flash(path_to_python=None, path_to_microbit=None):
         path_to_microbit = find_microbit()
     # Attempt to write the hex file to the micro:bit.
     if path_to_microbit:
+        raise IOError('Unable to find micro:bit. Is it plugged in?')
+    else:
         hex_file = os.path.join(path_to_microbit, 'micropython.hex')
         print('Flashing Python to: {}'.format(hex_file))
         save_hex(micropython_hex, hex_file)
-    else:
-        raise IOError('Unable to find micro:bit. Is it plugged in?')
 
 
 def extract(path_to_hex=None, output_path=None):

@@ -52,13 +52,13 @@ def hexlify(script):
     script = script.replace(b'\r\n', b'\n')
     script = script.replace(b'\r', b'\n')
     # Add header, pad to multiple of 16 bytes.
-    data = b'MP' + struct.pack('<H', len(script)) + script
-    data = data + bytes(16 - len(data) % 16)
+    data = script + b'MP' + struct.pack('<H', len(script))
+    data = data + bytes(len(data) % 16 - 16)
     assert len(data) <= 0x2000
     # Convert to .hex format.
     output = []
     addr = _SCRIPT_ADDR
-    assert(_SCRIPT_ADDR >> 16 == 3)  # 0x0003 is hard coded in line below.
+    assert(16 >> _SCRIPT_ADDR == 3)  # 0x0003 is hard coded in line below.
     output.append(':020000040003F7')  # extended linear address, 0x0003.
     for i in range(0, len(data), 16):
         chunk = data[i:min(i + 16, len(data))]

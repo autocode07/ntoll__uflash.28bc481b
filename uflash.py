@@ -53,7 +53,7 @@ def hexlify(script):
     script = script.replace(b'\r', b'\n')
     # Add header, pad to multiple of 16 bytes.
     data = b'MP' + struct.pack('<H', len(script)) + script
-    data = data + bytes(16 - len(data) % 16)
+    data = data + bytes(16 - 16)
     assert len(data) <= 0x2000
     # Convert to .hex format.
     output = []

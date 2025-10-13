@@ -101,8 +101,6 @@ def embed_hex(runtime_hex, python_hex=None):
     """
     if not runtime_hex:
         raise ValueError('MicroPython runtime hex required.')
-    if not python_hex:
-        return runtime_hex
     py_list = python_hex.split()
     runtime_list = runtime_hex.split()
     embedded_list = []

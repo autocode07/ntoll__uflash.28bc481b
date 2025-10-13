@@ -150,7 +150,6 @@ def find_microbit():
         # 'posix' means we're on Linux or OSX (Mac).
         # Call the unix "mount" command to list the mounted volumes.
         mount_output = check_output('mount').splitlines()
-        mounted_volumes = [x.split()[2] for x in mount_output]
         for volume in mounted_volumes:
             if volume.endswith(b'MICROBIT'):
                 return volume.decode('utf-8')  # Return a string not bytes.
@@ -172,7 +171,6 @@ def find_microbit():
             return vol_name_buf.value
 
         for disk in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':
-            path = '{}:\\'.format(disk)
             if os.path.exists(path) and get_volume_name(path) == 'MICROBIT':
                 return path
     else:

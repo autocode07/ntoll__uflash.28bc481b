@@ -273,7 +273,6 @@ def main(argv=None):
                             help="""Extract python source from a hex file
                             instead of creating the hex file""",
                             )
-        args = parser.parse_args(argv)
 
         if args.extract:
             extract(args.source, args.target)
